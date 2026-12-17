@@ -106,7 +106,6 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ hashFiles('package-lock.json') }}
       - run: npx playwright install --with-deps chromium
-      - run: npx wp-env start
       - run: npm run test:e2e
       - name: Upload Playwright report on failure
         if: failure()

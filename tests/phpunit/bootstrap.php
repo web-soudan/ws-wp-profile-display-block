@@ -2,7 +2,7 @@
 /**
  * PHPUnit bootstrap file for Integration tests.
  *
- * WordPress テスト環境をロードする bootstrap。wp-env 上で --bootstrap を指定して使う。
+ * WordPress テスト環境をロードする bootstrap。ローカルでは WordPress Playground、CI では MySQL 環境から使う。
  */
 
 // Composer autoloader.
