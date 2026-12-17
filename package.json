@@ -1,6 +1,6 @@
 {
 	"name": "ws-wp-profile-display-block",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "WordPress.org のプロフィールをカードとして表示するブロック",
 	"private": true,
 	"license": "GPL-2.0-or-later",
