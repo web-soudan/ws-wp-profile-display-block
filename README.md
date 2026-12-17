@@ -48,13 +48,15 @@ Border radius, shadow, colors, typography, spacing, and alignment are controlled
 npm install
 composer install
 npm run build      # build the block (src/profile-card → build/profile-card)
-npx wp-env start    # local WordPress at http://localhost:8888 (admin / password)
+npx wp-env start    # local development site (requires Docker) at http://localhost:8888 (admin / password)
 ```
 
 - `composer run phpcs` / `composer run phpcbf` — WordPress Coding Standards
 - `vendor/bin/phpunit --testsuite unit` — unit tests (no WordPress required)
-- `npx wp-env run tests-cli --env-cwd=wp-content/plugins/ws-wp-profile-display-block vendor/bin/phpunit --testsuite integration --bootstrap=tests/phpunit/bootstrap.php` — integration tests
-- `npm run test:e2e` — Playwright e2e tests against the wp-env "tests" site (`:8889`). This first runs `pretest:e2e`, which activates a theme and this plugin and sets the permalink structure on that site — wp-env's tests environment has no active theme by default, and without one WordPress mis-resolves plugin block script URLs (they get pointed at `wp-content/themes/default/...` instead of the plugin directory). The permalink structure is set every time because the PHPUnit integration tests share this site and reset it, which breaks the `/wp-json/` URLs the e2e tests use
+- `npm run test:integration` — integration tests. These run on WordPress Playground, so Docker is not needed. Pass PHPUnit arguments after `--` (e.g. `npm run test:integration -- --filter test_get_profile`). The latest WordPress is used by default; set `WP_VERSION=7.1.5` or similar to choose another
+- `npm run test:e2e` — Playwright e2e tests. A disposable WordPress Playground site is started and stopped automatically, so neither Docker nor `wp-env start` is needed. Run `npx playwright install chromium` once beforehand. The default port is 9400; change it with `PLAYGROUND_PORT`. To test a site that is already running, set `WP_BASE_URL`
+
+Local tests run on SQLite. The integration tests also run on MySQL in CI. WordPress Playground requires Node.js 24.18 or later.
 
 See [`docs/spec.md`](docs/spec.md) (Japanese) for the full specification, including the scraping selectors, caching strategy, and the full badge color table.
 

@@ -1,0 +1,9 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"steps": [
+		{
+			"step": "activatePlugin",
+			"pluginPath": "ws-wp-profile-display-block/ws-wp-profile-display-block.php"
+		}
+	]
+}

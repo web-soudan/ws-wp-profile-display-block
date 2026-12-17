@@ -48,13 +48,15 @@
 npm install
 composer install
 npm run build      # ブロックをビルド（src/profile-card → build/profile-card）
-npx wp-env start    # ローカル WordPress を起動 http://localhost:8888 （admin / password）
+npx wp-env start    # 開発用のローカル WordPress を起動（Docker が必要） http://localhost:8888 （admin / password）
 ```
 
 - `composer run phpcs` / `composer run phpcbf` — WordPress Coding Standards
 - `vendor/bin/phpunit --testsuite unit` — Unit テスト（WordPress 不要）
-- `npx wp-env run tests-cli --env-cwd=wp-content/plugins/ws-wp-profile-display-block vendor/bin/phpunit --testsuite integration --bootstrap=tests/phpunit/bootstrap.php` — Integration テスト
-- `npm run test:e2e` — wp-env の「tests」サイト（`:8889`）に対する Playwright e2e テスト。実行前に `pretest:e2e` が自動でこのサイトのテーマとプラグインを有効化し、パーマリンクを設定します。wp-env の tests 環境は既定でテーマが無効のままで、その状態だと WordPress がプラグインのブロックスクリプト URL を誤って解決してしまう（プラグインディレクトリではなく `wp-content/themes/default/...` を指してしまう）ためです。パーマリンクを毎回設定するのは、PHPUnit の Integration テストが同じサイトを初期化し、e2e テストが使う `/wp-json/` の URL が効かなくなるためです
+- `npm run test:integration` — Integration テスト。WordPress Playground 上で動くため Docker は不要です。PHPUnit の引数は `--` の後に渡せます（例: `npm run test:integration -- --filter test_get_profile`）。既定では最新の WordPress を使い、`WP_VERSION=7.1.5` のように指定もできます
+- `npm run test:e2e` — Playwright e2e テスト。使い捨ての WordPress Playground を自動で起動・終了するため、Docker も `wp-env start` も不要です。初回のみ `npx playwright install chromium` を実行してください。既定のポートは 9400 で、`PLAYGROUND_PORT` で変更できます。起動済みの別サイトをテストする場合は `WP_BASE_URL` を指定してください
+
+ローカルのテストは SQLite で動きます。MySQL での Integration テストは CI で実行します。WordPress Playground には Node.js 24.18 以上が必要です。
 
 スクレイピングのセレクタ・キャッシュ戦略・バッジ配色の全一覧を含む詳細仕様は [`docs/spec.md`](docs/spec.md) を参照してください。
 
