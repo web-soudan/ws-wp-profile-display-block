@@ -60,6 +60,10 @@ See [`docs/spec.md`](docs/spec.md) (Japanese) for the full specification, includ
 
 ## Changelog
 
+### 0.1.2
+
+- [ Dev Environment ] Updated the development packages and the Node.js version used for CI and release builds (no changes to plugin features or appearance)
+
 ### 0.1.1
 
 - [ Design Bug Fix ] Fixed badge names staying visible instead of being hidden from sighted users when Badge display is set to "Icon only", on sites that don't load WordPress core's default block styles
