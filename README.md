@@ -2,6 +2,10 @@
 
 # WS WP Profile Display Block
 
+[![Try in WordPress Playground](https://img.shields.io/badge/Try%20in-WordPress%20Playground-3858e9?logo=wordpress)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/web-soudan/ws-wp-profile-display-block/main/blueprint.json)
+
+Opens a demo page with the latest release installed, right in your browser — no setup needed.
+
 A WordPress block that displays a [WordPress.org](https://profiles.wordpress.org/) profile — avatar, name, member-since date, and badges — as a native block on your site, rendered with real HTML/CSS instead of a static image.
 
 This is a companion project to [CardPress](https://github.com/web-soudan/wp-profiles-card) (a fork of [donini/wp-profiles-card](https://github.com/donini/wp-profiles-card)), which renders the same profile data as an SVG image for embedding elsewhere (e.g. GitHub READMEs). This plugin renders the *same kind of card* natively inside WordPress, so it follows your theme, supports light/dark mode, and stays accessible and responsive.

@@ -2,6 +2,10 @@
 
 # WS WP Profile Display Block
 
+[![Try in WordPress Playground](https://img.shields.io/badge/Try%20in-WordPress%20Playground-3858e9?logo=wordpress)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/web-soudan/ws-wp-profile-display-block/main/blueprint.json)
+
+最新リリースを入れたデモページを、ブラウザだけで開けます（インストール不要）。
+
 [WordPress.org](https://profiles.wordpress.org/) のプロフィール(アバター・表示名・登録日・バッジ)を、静的な画像ではなく本物の HTML/CSS でレンダリングするブロックとして表示する WordPress プラグインです。
 
 社内で運用している [CardPress](https://github.com/web-soudan/wp-profiles-card)([donini/wp-profiles-card](https://github.com/donini/wp-profiles-card) のフォーク)は同じプロフィール情報を SVG 画像として出力し、GitHub の README など外部への埋め込みに向いています。本プラグインは**同じ種類のカードを WordPress サイト内にネイティブなブロックとして表示**するもので、テーマに追従し、ダーク/ライトモードにも対応し、アクセシブルでレスポンシブです。
