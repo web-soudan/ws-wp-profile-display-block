@@ -44,8 +44,13 @@ jobs:
       - run: composer run test:unit
 
   phpunit-integration:
-    name: PHPUnit (integration)
+    name: PHPUnit (integration / WP ${{ matrix.wp }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 6.5 is the minimum ("Requires at least").
+        wp: [ '6.5', 'latest' ]
     services:
       mysql:
         image: mysql:8.0
@@ -62,6 +67,14 @@ jobs:
       WP_TESTS_DIR: /tmp/wordpress-tests-lib
       WP_INSTALL_TESTS_SKIP_UPDATE_CHECK: 'true'
     steps:
+      - name: Latest WordPress version
+        id: wp
+        if: matrix.wp == 'latest'
+        run: |
+          version=$(curl -fsSL https://api.wordpress.org/core/version-check/1.7/ | jq -r '.offers[0].current')
+          test -n "$version" && test "$version" != null
+          echo "Latest WordPress: $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
@@ -73,7 +86,7 @@ jobs:
           key: composer-8.4-${{ hashFiles('composer.lock') }}
       - run: composer install --prefer-dist --no-progress
       - name: Install WordPress test suite
-        run: bash bin/install-wp-tests.sh wordpress_test root '' 127.0.0.1 latest
+        run: bash bin/install-wp-tests.sh wordpress_test root '' 127.0.0.1 ${{ steps.wp.outputs.version || matrix.wp }}
       - run: vendor/bin/phpunit --testsuite integration --bootstrap=tests/phpunit/bootstrap.php
 
   js-lint:
