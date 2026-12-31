@@ -66,6 +66,10 @@ npx wp-env start    # 開発用のローカル WordPress を起動（Docker が�
 
 ## Changelog
 
+### 0.1.4
+
+- CI: WordPress 最新版を API で取得してテストするよう変更
+
 ### 0.1.3
 
 - [ 開発環境 ] 開発用の PHP_CodeSniffer を 3.13.6 に更新し、OS コマンドインジェクションの脆弱性（CVE-2026-67434）を解消（プラグインの機能・表示に変更なし）

@@ -66,6 +66,10 @@ See [`docs/spec.md`](docs/spec.md) (Japanese) for the full specification, includ
 
 ## Changelog
 
+### 0.1.4
+
+- CI: Test against the latest WordPress version fetched from the WordPress.org API.
+
 ### 0.1.3
 
 - [ Dev Environment ] Updated the development dependency PHP_CodeSniffer to 3.13.6 to fix an OS command injection vulnerability (CVE-2026-67434) (no changes to plugin features or appearance)
