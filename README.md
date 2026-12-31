@@ -66,6 +66,10 @@ See [`docs/spec.md`](docs/spec.md) (Japanese) for the full specification, includ
 
 ## Changelog
 
+### 0.1.3
+
+- [ Dev Environment ] Updated the development dependency PHP_CodeSniffer to 3.13.6 to fix an OS command injection vulnerability (CVE-2026-67434) (no changes to plugin features or appearance)
+
 ### 0.1.2
 
 - [ Dev Environment ] Updated the development packages and the Node.js version used for CI and release builds (no changes to plugin features or appearance)
